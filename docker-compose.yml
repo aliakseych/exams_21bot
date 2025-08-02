@@ -1,0 +1,23 @@
+services:
+  exams_bot:
+    image: "exams_bot:latest"
+    container_name: exams_bot
+    depends_on:
+      - postgres
+    restart: always
+    env_file:
+    - .env
+
+  postgres:
+    image: postgres:17-bookworm
+    container_name: postgres
+    restart: always
+    env_file:
+    - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data/pgdata
+    tty: true
+    stdin_open: true
+
+volumes:
+  pgdata:
