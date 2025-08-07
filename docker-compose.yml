@@ -1,7 +1,7 @@
 services:
-  exams_bot:
-    image: "exams_bot:latest"
-    container_name: exams_bot
+  exams_21bot:
+    image: "exams_21bot:latest"
+    container_name: exams_21bot
     depends_on:
       - postgres
     restart: always
@@ -13,7 +13,9 @@ services:
     container_name: postgres
     restart: always
     env_file:
-    - .env
+      - .env
+    ports:
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data/pgdata
     tty: true
